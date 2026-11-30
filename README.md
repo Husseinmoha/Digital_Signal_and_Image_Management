@@ -1,147 +1,262 @@
+# Digital Signal and Image Management
 
-### project over view
+### Machine Learning & Deep Learning for Biomedical Signal and Medical Image Analysis
 
-This repository contains the final coursework for the **Digital Signal and Image Management** course. The project demonstrates the application of Digital Signal Processing (DSP), Machine Learning, and Deep Learning techniques to solve real-world biomedical signal and medical imaging problems.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
+![Keras](https://img.shields.io/badge/Keras-D00000?style=flat-square&logo=keras&logoColor=white)
+![YOLO](https://img.shields.io/badge/YOLOv8-111F68?style=flat-square)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
 
-The project is organized into three independent tasks covering one-dimensional and two-dimensional biomedical data analysis.
+## Project Overview
 
-# Task 1 – Heartbeat Classification
+This repository explores the application of Digital Signal Processing (DSP), Machine Learning, and Deep Learning to biomedical signal analysis and medical imaging.
+
+The project covers three independent applications, combining traditional signal processing techniques with modern deep learning architectures for classification, semantic segmentation, and object detection.
+
+Developed as part of the MSc in Data Science at the University of Milano-Bicocca.
+
+## Projects at a Glance
+
+| Project | Application | Models |
+|---|---|---|
+| Heartbeat Classification | Biomedical Signal Processing | Random Forest, CNN |
+| Polyp Segmentation | Semantic Segmentation | Custom U-Net |
+| Polyp Detection | Object Detection | YOLOv8 Nano |
+
+---
+
+## 01. Heartbeat Classification
 
 ### Objective
 
-Develop machine learning and deep learning models to classify heart sound recordings into **healthy** and **unhealthy** classes.
+Develop an automated classification pipeline to distinguish healthy and unhealthy heart sound recordings using signal processing, machine learning, and deep learning.
 
-### Methods
+### Methodology
 
-- Digital Signal Processing
+- Biomedical signal preprocessing
 - Band-pass filtering
 - Peak detection
-- Beat segmentation
-- MFCC feature extraction
-- Random Forest
+- Heartbeat segmentation
+- Mel-Frequency Cepstral Coefficients (MFCC)
+- Random Forest classification
 - Convolutional Neural Network (CNN)
+- Model performance evaluation
 
 ### Dataset
 
-Heartbeat audio recordings (.wav)
+Heart sound recordings in WAV format.
+
+### Workflow
+
+Heart Sound Acquisition → Signal Preprocessing → Beat Segmentation → Feature Extraction → Classification → Evaluation
 
 ### Outcome
 
-The task demonstrates how signal preprocessing and feature engineering improve automated cardiac health classification.
+The project investigates how signal preprocessing, feature extraction, and machine learning can support automated heart sound classification.
+
+[Explore Heartbeat Classification](./Task%201%20-%20Heartbeat%20classification/)
 
 ---
 
-# Task 2 – Polyp Segmentation
+## 02. Polyp Segmentation
 
 ### Objective
 
-Automatically segment gastrointestinal polyps from endoscopic images using semantic segmentation.
+Develop a deep learning model capable of identifying the pixel-wise location of gastrointestinal polyps in endoscopic images.
 
-### Methods
+### Methodology
 
-- Image preprocessing
-- Binary mask generation
+- Medical image preprocessing
+- Binary segmentation mask generation
 - Custom U-Net architecture
+- Encoder-decoder network
 - Dice Loss
 - Intersection over Union (IoU)
+- Model training and evaluation
 
 ### Dataset
 
-Kvasir-SEG Dataset
+Kvasir-SEG Dataset.
 
+### Workflow
+
+Endoscopic Images → Image Preprocessing → U-Net → Segmentation Masks → Performance Evaluation
 
 ### Outcome
 
-The developed U-Net accurately identifies the pixel-wise location of polyps, supporting computer-assisted diagnosis.
+The model generates pixel-level segmentation masks to identify polyp regions in endoscopic images, demonstrating the potential of deep learning for computer-assisted medical image analysis.
+
+### Training Results
+
+![U-Net Training Curves](./Task%202-Polyp_Segmentation/U-Net/training_curves.png)
+
+[Explore Polyp Segmentation](./Task%202-Polyp_Segmentation/)
 
 ---
 
-# Task 3 – Polyp Detection
+## 03. Polyp Detection
 
 ### Objective
 
-Detect and localize polyps in endoscopic images using an object detection framework.
+Detect and localize gastrointestinal polyps in endoscopic images using a deep learning object detection framework.
 
-### Methods
+### Methodology
 
-- YOLOv8 Nano
-- Transfer Learning
-- Data Augmentation
-- Bounding Box Detection
-- Performance Evaluation
+- Image preprocessing
+- YOLOv8 Nano architecture
+- Transfer learning
+- Data augmentation
+- Bounding box prediction
+- Object detection performance evaluation
 
 ### Dataset
 
-Kvasir Dataset
+Kvasir Dataset.
 
+### Workflow
+
+Endoscopic Images → Data Preparation → YOLOv8 Training → Bounding Box Prediction → Evaluation
 
 ### Outcome
 
-The detection model predicts the location of polyps using bounding boxes, enabling fast and accurate lesion localization.
+The model predicts bounding boxes around polyps, demonstrating the application of object detection techniques to medical imaging.
+
+### Training Results
+
+![YOLO Training Results](./Task%203-%20Polyp-Detection/YOLO/results.png)
+
+[Explore Polyp Detection](./Task%203-%20Polyp-Detection/)
 
 ---
 
-# Technologies Used
+## Technologies & Tools
 
-- Python
-- TensorFlow / Keras
-- Ultralytics YOLOv8
-- Scikit-learn
-- NumPy
-- Pandas
-- OpenCV
-- Librosa
-- Matplotlib
-- Google Colab
-- Jupyter Notebook
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Data Analysis | NumPy, Pandas |
+| Signal Processing | Librosa |
+| Machine Learning | Scikit-learn |
+| Deep Learning | TensorFlow, Keras |
+| Computer Vision | OpenCV, U-Net, YOLOv8 |
+| Visualization | Matplotlib |
+| Development | Jupyter Notebook, Google Colab |
+| Version Control | Git, GitHub, Git LFS |
 
 ---
 
-# Project Learning Outcomes
+## Repository Structure
 
-This project demonstrates practical experience in:
+```text
+Digital-Signal-and-Image-Management/
+│
+├── Task 1 - Heartbeat classification/
+│   ├── Heartbeat_Classification.ipynb
+│   └── README_Heartbeat_Analysis.md
+│
+├── Task 2-Polyp_Segmentation/
+│   ├── Polyp_Segmentation.ipynb
+│   ├── preprocess.py
+│   ├── README_Polyp_Segmentation.md
+│   └── U-Net/
+│       ├── best_model.keras
+│       ├── test_metrics.txt
+│       └── training_curves.png
+│
+├── Task 3- Polyp-Detection/
+│   ├── Polyp_Detection.ipynb
+│   ├── preprocess.py
+│   ├── README_Polyp_Detection.md
+│   └── YOLO/
+│       ├── best.pt
+│       └── results.png
+│
+├── .gitattributes
+├── .gitignore
+└── README.md
+```
+
+Additional Jupyter notebooks contain coursework exercises related to digital signal and image management.
+
+---
+
+## Getting Started
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Husseinmoha/Digital-Signal-and-Image-Management-main.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd Digital-Signal-and-Image-Management-main
+```
+
+### 3. Download Trained Models
+
+The trained models are managed using Git Large File Storage (Git LFS).
+
+```bash
+git lfs install
+git lfs pull
+```
+
+### 4. Run the Notebooks
+
+Open the repository using Visual Studio Code, Jupyter Notebook, or Google Colab.
+
+Navigate to the corresponding project folder and follow its documentation for dataset preparation, dependencies, training, and evaluation.
+
+---
+
+## Technical Competencies
 
 - Digital Signal Processing
-- Medical Image Analysis
-- Feature Engineering
-- Machine Learning
+- Biomedical Signal Analysis
+- Medical Image Processing
+- Feature Extraction and Engineering
+- Supervised Machine Learning
 - Deep Learning
 - Convolutional Neural Networks
-- U-Net Semantic Segmentation
-- YOLO Object Detection
-- Biomedical Data Analysis
-- Performance Evaluation
+- Semantic Segmentation
+- Object Detection
+- Transfer Learning
+- Model Training and Evaluation
+- Git and Version Control
 
 ---
 
-# How to Run
+## Limitations
 
-Each task is self-contained.
-
-Navigate to the corresponding task folder and follow the instructions provided in its `README.md`.
-
-```
-Task_1_Heartbeat_Classification/
-Task_2_Polyp_Segmentation/
-Task_3_Polyp_Detection/
-```
-
-Each folder contains:
-
-- Project notebook
-- Documentation
-- Report
-- Trained models (where applicable)
-- Results and visualizations
+This project was developed for academic and research purposes. The models have not been clinically validated and are not intended for clinical diagnosis or medical decision-making.
 
 ---
 
-# Acknowledgements
+## Academic Background
 
-This project was completed as part of the **Digital Signal and Image Management** course in the Master's Degree in Data Science at the **University of Milano-Bicocca**.
+**University of Milano-Bicocca**
+
+- Programme: MSc in Data Science
+- Course: Digital Signal and Image Management
 
 ---
 
-## License
+## Author
 
-This repository is intended for educational and academic purposes.
+**Hussein Mohammed Hussein**
+
+MSc Data Science | Machine Learning | Artificial Intelligence
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Husseinmoha)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hussein-mohammed-hussein-308b0b139/)
+
+---
+
+## Usage
+
+This repository is intended for educational and academic research purposes. Third-party datasets and resources remain subject to their respective licenses and usage conditions.
